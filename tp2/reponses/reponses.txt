@@ -1,1 +1,2 @@
-Q4: ...
+Q4: Le plantage est dû au fait qu'on essaie de créer le bucket (on appelle s3.create_bucket()), alors qu'on l'a déjà créé à l'exécution précédente du script. Rajouter un try/except pour ignorer l'erreur résout le problème.
+    On aurait aussi pu utiliser Boto3 pour demander si le bucket S3 existe, pour ne le créer que si besoin. Cepdendant ça fait un appel API supplémentaire dans ce cas (demander s'il existe + le créer = 2 appels API, au lieu d'un seul).
