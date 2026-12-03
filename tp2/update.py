@@ -19,8 +19,9 @@ for env_filename in (".Paris.env", ".Frankfurt.env"):
     CITY = env["CITY"]
     PROFILE = "esgi"
     TAG_USER = env["TAG_USER"]
+    TIMEOUT = int(env["LAMBDA_TIMEOUT_SECONDS"])
 
     session = boto3.Session(profile_name=PROFILE, region_name=REGION)
     _lambda = session.client("lambda")
 
-    _lambda.update_function_configuration(FunctionName = f"EsgiAlM2{TAG_USER}Tp2{CITY}", Runtime = "python3.14")
+    _lambda.update_function_configuration(FunctionName = f"EsgiAlM2{TAG_USER}Tp2{CITY}", Runtime = "python3.14", Timeout=TIMEOUT)
