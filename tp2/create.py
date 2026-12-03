@@ -1,30 +1,9 @@
 import boto3
 import botocore.errorfactory
+from common import check_env_attrs, load_common_env, load_regional_env
 from dotenv import dotenv_values
 import os
 import sys
-
-def check_env_attrs(env : dict[str, str | None], errmsg : str, attrs : tuple[str]):
-    for attr in attrs:
-        if env[attr] is None:
-            print(errmsg, file = sys.stderr)
-            print(f"Missing attribute '{attr}' !", file = sys.stderr)
-            sys.exit(1)
-
-def load_common_env() -> dict[str, str | None]:
-    COMMON_ENV_FILENAME = ".common.env"
-    if not os.access(COMMON_ENV_FILENAME, os.R_OK):
-        print(f"Cannot access required file '{COMMON_ENV_FILENAME}' to load common configuration !", file = sys.stderr)
-        sys.exit(1)
-
-    env = dotenv_values(COMMON_ENV_FILENAME)
-    check_env_attrs(env, f"Broken common configuration file '{COMMON_ENV_FILENAME}' !" , ("TAG_SCHOOL", "TAG_PROMOTION", "TAG_USER", "LAMBDA_BASENAME", "LAMBDA_ROLE_BASENAME", "LAMBDA_RUNTIME", "LAMBDA_HANDLER_MODULE", "LAMBDA_HANDLER_FUNCTION"))
-    return env
-
-def load_regional_env(env_filename : str) -> dict[str, str | None]:
-    env = dotenv_values(env_filename)
-    check_env_attrs(env, f"Incomplete regional environment file '{env_filename}' !", ("REGION", "CITY"))
-    return env
 
 if len(sys.argv) == 1 or "--help" in sys.argv or "-h" in sys.argv:
     print(f"Usage: {sys.argv[0]} <environment file>")
@@ -80,7 +59,7 @@ s3.upload_file(f"source_code/source_code_{CITY.lower()}.zip", BUCKET_NAME, f"sou
 _lambda = session.client("lambda")
 try:
     _lambda.create_function(
-        FunctionName = f"EsgiAlM2${TAG_USER}Tp2{CITY}",
+        FunctionName = f"EsgiAlM2{TAG_USER}Tp2{CITY}",
         Role = f"{LAMBDA_ROLE_BASENAME}{CITY}",
         Handler = f"{LAMBDA_HANDLER_MODULE}.{LAMBDA_HANDLER_FUNCTION}",
         Runtime = LAMBDA_RUNTIME,
