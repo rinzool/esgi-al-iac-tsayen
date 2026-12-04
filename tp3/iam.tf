@@ -1,4 +1,6 @@
 resource "aws_iam_role" "EsgiAlM2LambdaTSayenTp3Exo1" {
+  name = "EsgiAlM2LambdaTSayenTp3Exo1"
+
   assume_role_policy = jsonencode({
     Statement = [{
       Action = "sts:AssumeRole",
